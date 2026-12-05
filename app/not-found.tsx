@@ -32,12 +32,9 @@ export default function NotFound() {
       </div>
 
       <div className={styles.content}>
-        <section className={styles.copy} aria-labelledby="not-found-heading">
-          <h1 id="not-found-heading">F*ck!</h1>
+        <section className={styles.copy} aria-label="Page not found">
           <p className={styles.lead}>
-            It looks like mom has been cleaning our website again
-            <br className={styles.desktopBreak} /> so we can&apos;t find this
-            page at the moment.
+            Looks like this page left the club before u had joined .
           </p>
           <p className={styles.note}>
             If you would be so kind as to go back until we find it. Thanks!
@@ -57,15 +54,6 @@ export default function NotFound() {
           role="img"
           aria-label="404: a cheerful DCC character emerging from the zero"
         >
-          <Image
-            className={styles.cleaner}
-            src="/images/404/vintage-cleaner.png"
-            alt=""
-            width={1024}
-            height={1536}
-            sizes="13vw"
-            aria-hidden="true"
-          />
           <div className={styles.digits} aria-hidden="true">
             <span className={styles.digit}>4</span>
             <span className={styles.zeroStage}>

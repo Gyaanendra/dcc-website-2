@@ -556,7 +556,7 @@ export const teamMembers: TeamMember[] = [
     name: "Sunidhi Srivastava",
     role: "Head",
     vertical: "design-team",
-    portrait: "/media/dcc-black.png",
+    portrait: "/images/team/sunidhi-srivastava.jpg",
     portraitAlt: "Sunidhi Srivastava — DCC member",
     order: 61,
   },

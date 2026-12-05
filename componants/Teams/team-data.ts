@@ -92,6 +92,7 @@ export const deanMember: CoreMember = {
   leadRole: "DEAN",
   department: "Core",
   initials: initialsOf("Abhay Bansal"),
+  imageUrl: "/images/team/abhay-bansal.png",
   order: 0,
   tenure: "2025 — PRESENT",
 };
@@ -105,6 +106,7 @@ export const advisorMembers: CoreMember[] = [
     leadRole: "FACULTY MENTOR",
     department: "Core",
     initials: initialsOf("Indrajeet Gupta"),
+    imageUrl: "/images/team/indrajeet-verma.png",
     order: 91,
     tenure: "2025 — PRESENT",
   },
@@ -125,6 +127,7 @@ export const advisorMembers: CoreMember[] = [
     leadRole: "ADVISOR",
     department: "Core",
     initials: initialsOf("Shashwat Ranjan"),
+    imageUrl: "/images/team/shashwat-ranjan.png",
     order: 93,
     tenure: "2025 — PRESENT",
   },
@@ -169,6 +172,7 @@ export const executiveSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "Core",
     initials: initialsOf("Siddharth"),
+    imageUrl: "/images/team/siddharth.jpg",
     order: 98,
   },
 ];
@@ -771,6 +775,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "Design Team",
     initials: initialsOf("Sunidhi Srivastava"),
+    imageUrl: "/images/team/sunidhi-srivastava.jpg",
     order: 61,
   },
   {
