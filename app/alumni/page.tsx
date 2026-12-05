@@ -61,6 +61,14 @@ export default function AlumniPage() {
           BACK TO DCC <span aria-hidden="true">↗</span>
         </Link>
       </section>
+      <div className={styles.alumniCtaBar}>
+        <a
+          href="mailto:deancarrercloud@bennett.edu.in?subject=Interested%20in%20DCC"
+          className={styles.interestButton}
+        >
+          Interested in DCC ? <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </main>
   );
 }

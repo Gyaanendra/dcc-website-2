@@ -92,7 +92,11 @@ export default function AlphabetAvatar({
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           quality={100}
           unoptimized
-          className="object-cover grayscale-0"
+          className={
+            fit === "contain"
+              ? "bg-white object-contain grayscale-0"
+              : "object-cover grayscale-0"
+          }
           style={zoom !== 1 ? { transform: `scale(${zoom})` } : undefined}
           onError={() => setImageFailed(true)}
         />

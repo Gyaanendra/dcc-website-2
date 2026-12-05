@@ -89,6 +89,7 @@ export default function CoreMemberCard({ member }: { member: CoreMember }) {
                   initials={member.initials}
                   src={flipImage.imageUrl}
                   variant="portrait"
+                  fit={flipImage.fit}
                   refCode={refCode(member.order)}
                   deptCode={DEPARTMENT_CODES[member.department]}
                   tenure={member.tenure}
