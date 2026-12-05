@@ -85,7 +85,7 @@
 .copy h1 {
   margin: 0 0 clamp(36px, 5vh, 90px);
   font: 800 clamp(95px, 8.5vw, 175px) / 0.9 var(--font-body);
-  letter-spacing: -0.11em;
+  letter-spacing: -0.04em;
 }
 
 .lead {
@@ -239,10 +239,81 @@
   clip-path: inset(64% 0 3% 0);
 }
 
+.characterTrigger {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .characterHead {
   clip-path: inset(0 0 31% 0);
   transform-origin: 50% 67%;
   animation: bobble 3.1s 1.2s ease-in-out infinite;
+}
+
+.secretBubble {
+  position: absolute;
+  left: calc(50% + var(--offset-x, 0%));
+  top: calc(-6% + var(--offset-y, 0%));
+  z-index: 6;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 28% 22%,
+    rgba(68, 72, 76, 0.92),
+    rgba(23, 23, 23, 0.94) 68%
+  );
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font: 700 clamp(14px, 1.3vw, 22px) / 1.2 var(--font-body);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 8px rgba(255, 255, 255, 0.28),
+    0 14px 30px rgba(0, 0, 0, 0.22);
+  animation:
+    bubbleFade 5s ease forwards,
+    bubbleWander 3.2s ease-in-out infinite;
+}
+
+@keyframes bubbleFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleWander {
+  0% {
+    transform: translate(-50%, 8%) scale(0.96);
+  }
+  25% {
+    transform: translate(calc(-50% + var(--drift-x, 24%)), -20%) scale(1.03);
+  }
+  50% {
+    transform: translate(calc(-50% - var(--drift-x, 24%) * 0.6), -32%) scale(1);
+  }
+  75% {
+    transform: translate(calc(-50% - var(--drift-x, 24%)), -6%) scale(1.04);
+  }
+  100% {
+    transform: translate(-50%, 8%) scale(0.96);
+  }
 }
 
 .zeroFront {

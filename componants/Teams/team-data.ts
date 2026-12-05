@@ -70,6 +70,7 @@ export const coreMembers: CoreMember[] = [
     leadRole: "VICE PRESIDENT",
     department: "Core",
     initials: initialsOf("Sneh Gupta"),
+    imageUrl: "/images/team/sneh-gupta.jpeg",
     order: 2,
     tenure: "2025 — PRESENT",
   },
@@ -80,6 +81,7 @@ export const coreMembers: CoreMember[] = [
     leadRole: "GENERAL SECRETARY",
     department: "Core",
     initials: initialsOf("Akshat Rastogi"),
+    imageUrl: "/images/team/akshat-rastogi.jpeg",
     order: 3,
     tenure: "2025 — PRESENT",
   },
@@ -275,6 +277,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Senior Core",
     department: "Placement Turnaround",
     initials: initialsOf("Supriya Bharti"),
+    imageUrl: "/images/team/supriya-bharti.jpg",
     order: 10,
   },
   {
@@ -334,6 +337,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "Corporate & Alumni Relations",
     initials: initialsOf("Yashvi Kaushik"),
+    imageUrl: "/images/team/yashvi-kaushik.jpg",
     order: 16,
   },
   {
@@ -343,6 +347,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "Corporate & Alumni Relations",
     initials: initialsOf("Lakhan Gupta"),
+    imageUrl: "/images/team/lakhan-gupta.jpg",
     order: 17,
   },
   {
@@ -412,6 +417,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "Training & Preparation",
     initials: initialsOf("Janavi Arora"),
+    imageUrl: "/images/team/janavi-arora.jpeg",
     order: 24,
   },
   {
@@ -958,6 +964,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Senior Core",
     department: "Strategic Intelligence",
     initials: initialsOf("Pratham Gurnani"),
+    imageUrl: "/images/team/pratham-gurnani.jpg",
     order: 79,
   },
   {
@@ -1066,6 +1073,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Junior Core",
     department: "PR & Outreach",
     initials: initialsOf("Shiv Kumar Chaubey"),
+    imageUrl: "/images/team/shiv-kumar-chaubey.jpg",
     order: 90,
   },
   {
