@@ -18,42 +18,80 @@ function randomBetween(min: number, max: number): number {
 export default function SubMemberItem({ member }: { member: SubMember }) {
   const photoSrc = member.imageUrl ? resolveMediaUrl(member.imageUrl) : null;
   const clickPopup = member.clickPopup;
+  const flipImage = member.flipImage;
   const [clicks, setClicks] = useState(0);
   const [targetClicks, setTargetClicks] = useState<number | null>(null);
   const [popupOpen, setPopupOpen] = useState(false);
+  const [flipClicks, setFlipClicks] = useState(0);
+  const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
     if (!clickPopup) return;
     setTargetClicks(randomBetween(clickPopup.minClicks, clickPopup.maxClicks));
   }, [clickPopup]);
 
+  useEffect(() => {
+    if (!flipped || !flipImage) return;
+    const timer = window.setTimeout(
+      () => setFlipped(false),
+      flipImage.durationMs,
+    );
+    return () => window.clearTimeout(timer);
+  }, [flipped, flipImage]);
+
   const handleCardClick = () => {
-    if (!clickPopup || targetClicks === null) return;
-    if (popupOpen) {
-      setPopupOpen(false);
-      setClicks(0);
-      setTargetClicks(
-        randomBetween(clickPopup.minClicks, clickPopup.maxClicks),
-      );
-      return;
+    if (clickPopup && targetClicks !== null) {
+      if (popupOpen) {
+        setPopupOpen(false);
+        setClicks(0);
+        setTargetClicks(
+          randomBetween(clickPopup.minClicks, clickPopup.maxClicks),
+        );
+        return;
+      }
+      const next = clicks + 1;
+      if (next >= targetClicks) {
+        setClicks(0);
+        setPopupOpen(true);
+      } else {
+        setClicks(next);
+      }
     }
-    const next = clicks + 1;
-    if (next >= targetClicks) {
-      setClicks(0);
-      setPopupOpen(true);
-    } else {
-      setClicks(next);
+
+    if (flipImage && !flipped) {
+      const nextFlip = flipClicks + 1;
+      if (nextFlip >= flipImage.clicks) {
+        setFlipClicks(0);
+        setFlipped(true);
+      } else {
+        setFlipClicks(nextFlip);
+      }
     }
   };
 
+  const activeImage =
+    flipped && flipImage ? flipImage.imageUrl : member.imageUrl;
+  const activeFit = flipped && flipImage?.fit ? flipImage.fit : "cover";
+  const isInteractive = Boolean(clickPopup || flipImage);
+
   const cardContent = (
     <>
-      <AlphabetAvatar
-        name={member.name}
-        initials={member.initials}
-        src={member.imageUrl}
-        variant="square"
-      />
+      <div className="[perspective:800px]">
+        <div
+          className="transition-transform duration-500 [transform-style:preserve-3d]"
+          style={{
+            transform: flipped ? "rotateY(360deg)" : "rotateY(0deg)",
+          }}
+        >
+          <AlphabetAvatar
+            name={member.name}
+            initials={member.initials}
+            src={activeImage}
+            variant="square"
+            fit={activeFit}
+          />
+        </div>
+      </div>
       <div className="min-w-0 text-left">
         <p className="truncate text-[10.5px] font-bold tracking-[0.10em] uppercase text-[#111111] md:text-[12.5px] md:tracking-[0.12em]">
           {member.name}
@@ -102,8 +140,8 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
         </>
       )}
       {clickPopup && popupOpen && (
-        <div className="pointer-events-none absolute bottom-full left-2 z-40 mb-2 flex w-[min(88vw,420px)] items-center gap-4 rounded-2xl border border-black/15 bg-white p-4 shadow-[0_20px_56px_rgba(0,0,0,0.22)] sm:p-5">
-          <div className="relative h-20 w-20 flex-none overflow-hidden rounded-xl border border-black/10 sm:h-24 sm:w-24">
+        <div className="pointer-events-none absolute bottom-full left-2 z-40 mb-3 flex w-[min(90vw,460px)] items-center gap-4 rounded-2xl border border-[#f65b62]/35 bg-gradient-to-br from-white via-[#fff8f8] to-[#ffeff0] p-4 shadow-[0_0_42px_rgba(246,91,98,0.32),0_20px_56px_rgba(0,0,0,0.22)] ring-1 ring-white/80 sm:p-5">
+          <div className="relative h-20 w-20 flex-none overflow-hidden rounded-xl border border-[#f65b62]/30 shadow-[0_0_20px_rgba(246,91,98,0.22)] sm:h-24 sm:w-24">
             <Image
               src={resolveMediaUrl(clickPopup.imageUrl)}
               alt={member.name}
@@ -114,13 +152,16 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
             />
           </div>
           <div className="min-w-0">
+            <p className="mb-1 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#f65b62]">
+              {member.name} · {member.role}
+            </p>
             <h2 className="m-0 font-serif text-xl leading-tight font-normal italic text-[#111111] sm:text-2xl">
               &ldquo;{clickPopup.quote}&rdquo;
             </h2>
           </div>
         </div>
       )}
-      {clickPopup ? (
+      {isInteractive ? (
         <button
           type="button"
           onClick={handleCardClick}

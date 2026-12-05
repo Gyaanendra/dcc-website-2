@@ -1,7 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { subMembers } from "@/componants/Teams/team-data";
 import { navigation, site } from "@/content/site";
 import styles from "./Footer.module.css";
+
+const techMemberNames = subMembers
+  .filter(
+    (member) =>
+      member.department === "Technical" &&
+      member.name !== "Shubham Kulshreshtha",
+  )
+  .map((member) => member.name);
 
 export function Footer() {
   return (
@@ -34,17 +43,23 @@ export function Footer() {
 
       <h4 className={styles.creditHeading}>
         <span className={styles.creditLabel}>CRAFTED BY</span>{" "}
-        <span className={styles.creditName}>Shubham Kulshreshtha</span>
-        <br />
-        <span className={styles.creditLabel}>LINKEDIN</span>{" "}
         <a
           href="https://www.linkedin.com/in/shubham-kulshreshtha-00604b419"
           target="_blank"
           rel="noopener noreferrer"
+          className={styles.creditName}
         >
-          www.linkedin.com/in/shubham-kulshreshtha-00604b419
-        </a>
+          Shubham Kulshreshtha
+        </a>{" "}
+        &amp; <span className={styles.creditName}>Aditya Aggrawal</span>
       </h4>
+
+      <div className={styles.techStrip}>
+        <span className={styles.techStripLabel}>TECH TEAM</span>
+        <span className={styles.techStripNames}>
+          {techMemberNames.join(" · ")}
+        </span>
+      </div>
 
       <div className={styles.bottomline}>
         <span>© {new Date().getFullYear()} DEAN CAREER CLOUD</span>

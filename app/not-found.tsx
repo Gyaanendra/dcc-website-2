@@ -74,7 +74,7 @@ export default function NotFound() {
 
       <div className={styles.content}>
         <section className={styles.copy} aria-label="Page not found">
-          <h1>足場</h1>
+          <h1>セグフォルト！</h1>
           <p className={styles.lead}>
             Looks like this page left the club before u had joined .
           </p>

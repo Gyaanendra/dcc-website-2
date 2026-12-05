@@ -166,12 +166,18 @@ export const executiveSubMembers: SubMember[] = [
   },
   {
     id: "core-06",
-    name: "Vrinda",
+    name: "Krishna Gaur",
     role: "Coordinator 2nd Year",
     teamSubgroup: "Core",
     department: "Core",
-    initials: initialsOf("Vrinda"),
+    initials: initialsOf("Krishna Gaur"),
+    imageUrl: "/images/team/krishna-gaur.jpg",
     order: 97,
+    flipImage: {
+      imageUrl: "/images/team/krishna-gaur-flip.jpg",
+      clicks: 4,
+      durationMs: 3000,
+    },
   },
   {
     id: "core-07",
@@ -971,6 +977,12 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Mimangshu Mahanta"),
     imageUrl: "/images/team/mimangshu-mahanta.jpg",
     order: 78,
+    flipImage: {
+      imageUrl: "/images/team/mimangshu-mahanta-flip.png",
+      clicks: 2,
+      durationMs: 3000,
+      fit: "contain",
+    },
   },
   {
     id: "sub-79",

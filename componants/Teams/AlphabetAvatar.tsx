@@ -9,6 +9,7 @@ interface AlphabetAvatarProps {
   initials: string;
   src?: string;
   variant?: "portrait" | "square";
+  fit?: "cover" | "contain";
   /** Corner metadata marker, e.g. "DCC-01". */
   refCode?: string;
   /** Department code shown top-right, e.g. "TECH". */
@@ -28,6 +29,7 @@ export default function AlphabetAvatar({
   initials,
   src,
   variant = "portrait",
+  fit = "cover",
   refCode,
   deptCode,
   tenure,
@@ -41,7 +43,9 @@ export default function AlphabetAvatar({
         <div
           role="img"
           aria-label={`${name} — ${initials}`}
-          className="relative h-12 w-12 flex-none overflow-hidden border border-black/15 transition-colors duration-300 group-hover:border-[#555555] md:h-20 md:w-20"
+          className={`relative h-12 w-12 flex-none overflow-hidden border border-black/15 transition-colors duration-300 group-hover:border-[#555555] md:h-20 md:w-20 ${
+            fit === "contain" ? "bg-white p-1" : ""
+          }`}
         >
           <Image
             src={resolvedSrc}
@@ -50,7 +54,11 @@ export default function AlphabetAvatar({
             sizes="160px"
             quality={100}
             unoptimized
-            className="object-cover grayscale-0"
+            className={
+              fit === "contain"
+                ? "object-contain grayscale-0"
+                : "object-cover grayscale-0"
+            }
             onError={() => setImageFailed(true)}
           />
         </div>
