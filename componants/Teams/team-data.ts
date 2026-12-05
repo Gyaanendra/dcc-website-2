@@ -84,6 +84,11 @@ export const coreMembers: CoreMember[] = [
     imageUrl: "/images/team/akshat-rastogi.jpeg",
     order: 3,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/akshat-rastogi-flip.jpg",
+      clicks: 7,
+      durationMs: 3000,
+    },
   },
 ];
 
@@ -190,6 +195,7 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Gyanendra Prakash"),
     imageUrl: "/images/team/gyanendra-prakash.jpeg",
     order: 1,
+    quote: "The strongest firewall can't fix human nature.",
   },
   {
     id: "sub-02",
@@ -210,6 +216,7 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Shivam Rai"),
     imageUrl: "/images/team/shivam-rai.jpeg",
     order: 3,
+    quote: "Dum spiro, vinco",
   },
   {
     id: "sub-04",
@@ -238,8 +245,10 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Junior Core",
     department: "Technical",
     initials: initialsOf("Shubham Kulshreshtha"),
-    imageUrl: "/images/team/shubham-kulshreshtha.jpeg",
+    imageUrl: "/images/team/shubham-kulshreshtha.jpg",
     order: 6,
+    quote:
+      "I owe my potential a life that proves it was never imagined in vain.",
   },
   {
     id: "sub-07",
@@ -419,6 +428,12 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Janavi Arora"),
     imageUrl: "/images/team/janavi-arora.jpeg",
     order: 24,
+    clickPopup: {
+      quote: "Even Google Search Cant find This person",
+      imageUrl: "/images/team/janavi-arora-easter.png",
+      minClicks: 6,
+      maxClicks: 9,
+    },
   },
   {
     id: "sub-25",

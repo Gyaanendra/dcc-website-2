@@ -55,12 +55,6 @@ export default function TeamsPage() {
           <SubMembersDirectory members={subMembers} />
         </section>
       </main>
-
-      <footer className="flex flex-wrap items-center justify-between gap-3 px-6 py-7 font-mono text-[10.5px] tracking-[0.16em] uppercase text-[#666666] sm:px-8">
-        <p className="text-[#666666]">
-          DCC CLUB — DEAN CAREER CLOUD &copy; 2026 BENNETT UNIVERSITY
-        </p>
-      </footer>
     </div>
   );
 }
