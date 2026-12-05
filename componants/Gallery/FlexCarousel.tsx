@@ -889,13 +889,13 @@ export default function FlexCarousel({
         animating = true;
       }
 
-      if (mode === "wheel" && now - wheelAt > 150) {
+      if (mode === "wheel" && now - wheelAt > 220) {
         goal = snapPoint(m, goal);
         mode = "spring";
       }
       if (!pointer.dragging) {
         const spinning = introState.running && introState.kind === "spin";
-        const stiffness = spinning ? 9 : mode === "wheel" ? 80 : 55;
+        const stiffness = spinning ? 9 : mode === "wheel" ? 42 : 38;
         const damping = 2 * Math.sqrt(stiffness);
         const steps = Math.ceil(dt / (1 / 240));
         const h = dt / steps;
@@ -1351,8 +1351,8 @@ export default function FlexCarousel({
       skipIntro();
       interactedAt = performance.now();
       if (closeFocus()) return;
-      const delta = Math.max(-120, Math.min(120, dx * unit));
-      goal += delta * 1.25;
+      const delta = Math.max(-140, Math.min(140, dx * unit));
+      goal += delta * 1.1;
       mode = "wheel";
       wheelAt = performance.now();
       start();

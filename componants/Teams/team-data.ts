@@ -156,6 +156,12 @@ export const advisorMembers: CoreMember[] = [
     imageUrl: "/images/team/shashwat-ranjan.png",
     order: 93,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/shashwat-ranjan-flip.jpg",
+      clicks: 2,
+      durationMs: 2000,
+      fit: "contain",
+    },
   },
 ];
 
