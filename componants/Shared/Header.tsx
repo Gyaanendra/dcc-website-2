@@ -146,15 +146,16 @@ export function Header() {
             height={50}
             priority
           />
-          <span>
-            DEAN
-            <br />
-            CAREER CLOUD
+          <span className={styles.brandText}>
+            <span className={styles.brandTitle}>DEAN CAREER CLOUD</span>
+            <span className={styles.headerContext}>
+              <Affiliation
+                institution={site.institution}
+                school={site.school}
+              />
+            </span>
           </span>
         </Link>
-        <span className={styles.headerContext}>
-          <Affiliation institution={site.institution} school={site.school} />
-        </span>
         <button
           ref={triggerRef}
           className={styles.menuTrigger}

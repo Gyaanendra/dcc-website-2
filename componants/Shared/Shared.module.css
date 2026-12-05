@@ -51,18 +51,24 @@
   align-items: center;
   gap: 8px;
   min-width: 215px;
+  margin-right: auto;
 }
 .brand img {
   width: 70px;
   height: auto;
   object-fit: contain;
 }
-.brand span {
-  font: 500 10px / 1.23 var(--font-data);
-  letter-spacing: 0.05em;
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.brandTitle {
+  font: 600 clamp(16px, 1.8vw, 24px) / 1.1 var(--font-title);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 .headerContext {
-  margin: auto;
   font: 400 10px / 1.2 var(--font-data);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -267,8 +273,8 @@
   .brand img {
     width: 63px;
   }
-  .brand span {
-    font-size: 9px;
+  .brandTitle {
+    font-size: clamp(13px, 3.8vw, 17px);
   }
   .desktopNav {
     display: none;
