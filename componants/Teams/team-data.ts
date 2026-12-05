@@ -117,6 +117,7 @@ export const advisorMembers: CoreMember[] = [
     leadRole: "FACULTY MENTOR",
     department: "Core",
     initials: initialsOf("Priyanka Gupta"),
+    imageUrl: "/images/team/priyanka-gupta.png",
     order: 92,
     tenure: "2025 — PRESENT",
   },
@@ -313,6 +314,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Junior Core",
     department: "Placement Turnaround",
     initials: initialsOf("Diya Sheoran"),
+    imageUrl: "/images/team/diya-sheoran.jpg",
     order: 14,
   },
   {
@@ -499,6 +501,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Junior Core",
     department: "Training & Preparation",
     initials: initialsOf("Raj Bahadur Singh"),
+    imageUrl: "/images/team/raj-bahadur-singh.jpg",
     order: 33,
   },
   {
@@ -568,6 +571,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Senior Core",
     department: "Operations",
     initials: initialsOf("Shivaji Bhushan"),
+    imageUrl: "/images/team/shivaji-bhushan.jpg",
     order: 40,
   },
   {
@@ -747,6 +751,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Junior Core",
     department: "Media Team",
     initials: initialsOf("Somnath Tiwari"),
+    imageUrl: "/images/team/somnath-tiwari.jpg",
     order: 58,
   },
   {
@@ -992,6 +997,7 @@ const departmentSubMembers: SubMember[] = [
     teamSubgroup: "Core",
     department: "PR & Outreach",
     initials: initialsOf("Anushka Dhawan"),
+    imageUrl: "/images/team/anushka-dhawan.jpg",
     order: 83,
   },
   {
