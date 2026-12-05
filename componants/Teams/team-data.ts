@@ -62,6 +62,11 @@ export const coreMembers: CoreMember[] = [
     imageUrl: "/images/team/saurabh-singh.jpeg",
     order: 1,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/saurabh-singh-flip.jpg",
+      clicks: 2,
+      durationMs: 2000,
+    },
   },
   {
     id: "core-02",
