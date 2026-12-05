@@ -62,6 +62,11 @@ export const coreMembers: CoreMember[] = [
     imageUrl: "/images/team/saurabh-singh.jpeg",
     order: 1,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/saurabh-singh-flip.jpg",
+      clicks: 2,
+      durationMs: 2000,
+    },
   },
   {
     id: "core-02",
@@ -81,7 +86,8 @@ export const coreMembers: CoreMember[] = [
     leadRole: "GENERAL SECRETARY",
     department: "Core",
     initials: initialsOf("Akshat Rastogi"),
-    imageUrl: "/images/team/akshat-rastogi.jpeg",
+    imageUrl: "/images/team/akshat-rastogi.jpg",
+    zoom: 1.22,
     order: 3,
     tenure: "2025 — PRESENT",
     flipImage: {
@@ -116,6 +122,12 @@ export const advisorMembers: CoreMember[] = [
     imageUrl: "/images/team/indrajeet-verma.png",
     order: 91,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/indrajeet-verma-flip.jpg",
+      clicks: 3,
+      durationMs: 2000,
+      fit: "contain",
+    },
   },
   {
     id: "core-00c",
@@ -127,6 +139,12 @@ export const advisorMembers: CoreMember[] = [
     imageUrl: "/images/team/priyanka-gupta.png",
     order: 92,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/priyanka-gupta-flip.jpg",
+      clicks: 3,
+      durationMs: 2000,
+      fit: "contain",
+    },
   },
   {
     id: "core-00d",
@@ -138,6 +156,12 @@ export const advisorMembers: CoreMember[] = [
     imageUrl: "/images/team/shashwat-ranjan.png",
     order: 93,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/shashwat-ranjan-flip.jpg",
+      clicks: 2,
+      durationMs: 2000,
+      fit: "contain",
+    },
   },
 ];
 
