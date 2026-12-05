@@ -29,6 +29,12 @@ export interface BaseMember {
     minClicks: number;
     maxClicks: number;
   };
+  /** Optional click-activated temporary portrait flip. */
+  flipImage?: {
+    imageUrl: string;
+    clicks: number;
+    durationMs: number;
+  };
 }
 
 export interface CoreMember extends BaseMember {

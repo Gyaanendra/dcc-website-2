@@ -84,6 +84,11 @@ export const coreMembers: CoreMember[] = [
     imageUrl: "/images/team/akshat-rastogi.jpeg",
     order: 3,
     tenure: "2025 — PRESENT",
+    flipImage: {
+      imageUrl: "/images/team/akshat-rastogi-flip.jpg",
+      clicks: 7,
+      durationMs: 3000,
+    },
   },
 ];
 
