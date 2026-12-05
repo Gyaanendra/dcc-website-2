@@ -34,6 +34,7 @@ export interface BaseMember {
     imageUrl: string;
     clicks: number;
     durationMs: number;
+    fit?: "cover" | "contain";
   };
 }
 

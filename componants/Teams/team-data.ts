@@ -971,6 +971,12 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Mimangshu Mahanta"),
     imageUrl: "/images/team/mimangshu-mahanta.jpg",
     order: 78,
+    flipImage: {
+      imageUrl: "/images/team/mimangshu-mahanta-flip.png",
+      clicks: 2,
+      durationMs: 3000,
+      fit: "contain",
+    },
   },
   {
     id: "sub-79",

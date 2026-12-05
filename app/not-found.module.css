@@ -84,8 +84,9 @@
 
 .copy h1 {
   margin: 0 0 clamp(36px, 5vh, 90px);
-  font: 800 clamp(95px, 8.5vw, 175px) / 0.9 var(--font-body);
+  font: 800 clamp(46px, 5.2vw, 108px) / 0.95 var(--font-body);
   letter-spacing: -0.04em;
+  word-break: keep-all;
 }
 
 .lead {

@@ -1,7 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { subMembers } from "@/componants/Teams/team-data";
 import { navigation, site } from "@/content/site";
 import styles from "./Footer.module.css";
+
+const techMemberNames = subMembers
+  .filter(
+    (member) =>
+      member.department === "Technical" &&
+      member.name !== "Shubham Kulshreshtha",
+  )
+  .map((member) => member.name);
 
 export function Footer() {
   return (
@@ -45,6 +54,13 @@ export function Footer() {
           www.linkedin.com/in/shubham-kulshreshtha-00604b419
         </a>
       </h4>
+
+      <div className={styles.techStrip}>
+        <span className={styles.techStripLabel}>TECH TEAM</span>
+        <span className={styles.techStripNames}>
+          {techMemberNames.join(" · ")}
+        </span>
+      </div>
 
       <div className={styles.bottomline}>
         <span>© {new Date().getFullYear()} DEAN CAREER CLOUD</span>
