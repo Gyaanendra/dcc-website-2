@@ -20,6 +20,8 @@ export interface BaseMember {
   imageUrl?: string;
   initials: string;
   order: number;
+  /** Optional image scale factor (e.g. 1.2 for slight zoom). */
+  zoom?: number;
   /** Optional hover quote shown in a floating bubble above the card. */
   quote?: string;
   /** Optional click-activated popup card shown above the member card. */

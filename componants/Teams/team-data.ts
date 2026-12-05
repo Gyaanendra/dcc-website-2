@@ -82,6 +82,7 @@ export const coreMembers: CoreMember[] = [
     department: "Core",
     initials: initialsOf("Akshat Rastogi"),
     imageUrl: "/images/team/akshat-rastogi.jpeg",
+    zoom: 1.22,
     order: 3,
     tenure: "2025 — PRESENT",
     flipImage: {

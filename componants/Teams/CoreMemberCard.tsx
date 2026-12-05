@@ -44,6 +44,7 @@ export default function CoreMemberCard({ member }: { member: CoreMember }) {
       initials={member.initials}
       src={member.imageUrl}
       variant="portrait"
+      zoom={member.zoom}
       refCode={refCode(member.order)}
       deptCode={DEPARTMENT_CODES[member.department]}
       tenure={member.tenure}

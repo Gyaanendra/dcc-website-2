@@ -10,6 +10,7 @@ interface AlphabetAvatarProps {
   src?: string;
   variant?: "portrait" | "square";
   fit?: "cover" | "contain";
+  zoom?: number;
   /** Corner metadata marker, e.g. "DCC-01". */
   refCode?: string;
   /** Department code shown top-right, e.g. "TECH". */
@@ -30,6 +31,7 @@ export default function AlphabetAvatar({
   src,
   variant = "portrait",
   fit = "cover",
+  zoom = 1,
   refCode,
   deptCode,
   tenure,
@@ -59,6 +61,7 @@ export default function AlphabetAvatar({
                 ? "object-contain grayscale-0"
                 : "object-cover grayscale-0"
             }
+            style={zoom !== 1 ? { transform: `scale(${zoom})` } : undefined}
             onError={() => setImageFailed(true)}
           />
         </div>
@@ -90,6 +93,7 @@ export default function AlphabetAvatar({
           quality={100}
           unoptimized
           className="object-cover grayscale-0"
+          style={zoom !== 1 ? { transform: `scale(${zoom})` } : undefined}
           onError={() => setImageFailed(true)}
         />
       ) : (
