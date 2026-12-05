@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Affiliation } from "@/componants/Shared/Separators";
 import { navigation, site } from "@/content/site";
 import styles from "./Footer.module.css";
 
@@ -21,14 +20,7 @@ export function Footer() {
 
       <div className={styles.navigationRow}>
         <div className={styles.identity}>
-          <strong>
-            DEAN
-            <br />
-            CAREER CLOUD
-          </strong>
-          <span>
-            <Affiliation institution={site.institution} school={site.school} />
-          </span>
+          <strong>DEAN CAREER CLOUD</strong>
         </div>
         <nav aria-label="Footer navigation" className={styles.navigation}>
           {navigation.map((item) => (
@@ -39,6 +31,20 @@ export function Footer() {
           ))}
         </nav>
       </div>
+
+      <h4 className={styles.creditHeading}>
+        <span className={styles.creditLabel}>CRAFTED BY</span>{" "}
+        <span className={styles.creditName}>Shubham Kulshreshtha</span>
+        <br />
+        <span className={styles.creditLabel}>LINKEDIN</span>{" "}
+        <a
+          href="https://www.linkedin.com/in/shubham-kulshreshtha-00604b419"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          www.linkedin.com/in/shubham-kulshreshtha-00604b419
+        </a>
+      </h4>
 
       <div className={styles.bottomline}>
         <span>© {new Date().getFullYear()} DEAN CAREER CLOUD</span>

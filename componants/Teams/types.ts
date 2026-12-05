@@ -20,6 +20,8 @@ export interface BaseMember {
   imageUrl?: string;
   initials: string;
   order: number;
+  /** Optional hover quote shown in a floating bubble above the card. */
+  quote?: string;
 }
 
 export interface CoreMember extends BaseMember {

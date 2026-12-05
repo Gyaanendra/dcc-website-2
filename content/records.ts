@@ -61,7 +61,7 @@ export const teamMembers: TeamMember[] = [
     name: "Shubham Kulshreshtha",
     role: "Junior Executive",
     vertical: "tech-department",
-    portrait: "/images/team/shubham-kulshreshtha.jpeg",
+    portrait: "/images/team/shubham-kulshreshtha.jpg",
     portraitAlt: "Shubham Kulshreshtha — DCC member",
     order: 6,
   },
