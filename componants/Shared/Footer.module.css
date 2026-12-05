@@ -24,8 +24,8 @@
 .bgImage {
   object-fit: cover;
   object-position: bottom center;
-  opacity: 0.6;
-  filter: none !important;
+  opacity: 1;
+  filter: none;
 }
 
 .bgScrim {
@@ -139,7 +139,7 @@
   }
 
   .bgImage {
-    opacity: 0.28;
+    opacity: 1;
   }
 
   .navigationRow {

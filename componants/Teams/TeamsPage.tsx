@@ -37,7 +37,7 @@ export default function TeamsPage() {
         </p>
       </header>
 
-      <main>
+      <main id="main">
         <TeamsHero />
 
         <section aria-label="Core leadership">

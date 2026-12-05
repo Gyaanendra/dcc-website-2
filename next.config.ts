@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    qualities: [75, 100],
     // The gallery's placeholder nature photos come from the Unsplash CDN.
     // Cloudinary hosts team, event, and gallery media.
     remotePatterns: [
