@@ -1,7 +1,14 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { resolveMediaUrl } from "@/lib/cloudinary";
 import AlphabetAvatar from "./AlphabetAvatar";
 import type { SubMember } from "./types";
+
+function randomBetween(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
 /**
  * Directory row — 80px square photo badge on the left, stacked uppercase
@@ -10,9 +17,60 @@ import type { SubMember } from "./types";
  */
 export default function SubMemberItem({ member }: { member: SubMember }) {
   const photoSrc = member.imageUrl ? resolveMediaUrl(member.imageUrl) : null;
+  const clickPopup = member.clickPopup;
+  const [clicks, setClicks] = useState(0);
+  const [targetClicks, setTargetClicks] = useState<number | null>(null);
+  const [popupOpen, setPopupOpen] = useState(false);
+
+  useEffect(() => {
+    if (!clickPopup) return;
+    setTargetClicks(randomBetween(clickPopup.minClicks, clickPopup.maxClicks));
+  }, [clickPopup]);
+
+  const handleCardClick = () => {
+    if (!clickPopup || targetClicks === null) return;
+    if (popupOpen) {
+      setPopupOpen(false);
+      setClicks(0);
+      setTargetClicks(
+        randomBetween(clickPopup.minClicks, clickPopup.maxClicks),
+      );
+      return;
+    }
+    const next = clicks + 1;
+    if (next >= targetClicks) {
+      setClicks(0);
+      setPopupOpen(true);
+    } else {
+      setClicks(next);
+    }
+  };
+
+  const cardContent = (
+    <>
+      <AlphabetAvatar
+        name={member.name}
+        initials={member.initials}
+        src={member.imageUrl}
+        variant="square"
+      />
+      <div className="min-w-0 text-left">
+        <p className="truncate text-[10.5px] font-bold tracking-[0.10em] uppercase text-[#111111] md:text-[12.5px] md:tracking-[0.12em]">
+          {member.name}
+        </p>
+        <p className="mt-0.5 truncate font-serif text-xs text-[#666666] italic transition-colors duration-300 group-hover:text-[#555555] md:mt-1 md:text-sm">
+          {member.role}
+        </p>
+      </div>
+    </>
+  );
 
   return (
-    <div className="group relative flex items-center gap-2 bg-transparent px-2 py-3 transition-colors duration-300 hover:z-20 hover:bg-[#555555]/[0.05] md:gap-4 md:px-4 md:py-4">
+    <div
+      className={`group relative flex items-center gap-2 bg-transparent px-2 py-3 transition-colors duration-300 hover:z-20 hover:bg-[#555555]/[0.05] md:gap-4 md:px-4 md:py-4 ${
+        popupOpen ? "z-30" : ""
+      }`}
+    >
       {member.quote && (
         <>
           <div
@@ -43,20 +101,36 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
           </div>
         </>
       )}
-      <AlphabetAvatar
-        name={member.name}
-        initials={member.initials}
-        src={member.imageUrl}
-        variant="square"
-      />
-      <div className="min-w-0">
-        <p className="truncate text-[10.5px] font-bold tracking-[0.10em] uppercase text-[#111111] md:text-[12.5px] md:tracking-[0.12em]">
-          {member.name}
-        </p>
-        <p className="mt-0.5 truncate font-serif text-xs text-[#666666] italic transition-colors duration-300 group-hover:text-[#555555] md:mt-1 md:text-sm">
-          {member.role}
-        </p>
-      </div>
+      {clickPopup && popupOpen && (
+        <div className="pointer-events-none absolute bottom-full left-2 z-40 mb-2 flex w-[min(88vw,420px)] items-center gap-4 rounded-2xl border border-black/15 bg-white p-4 shadow-[0_20px_56px_rgba(0,0,0,0.22)] sm:p-5">
+          <div className="relative h-20 w-20 flex-none overflow-hidden rounded-xl border border-black/10 sm:h-24 sm:w-24">
+            <Image
+              src={resolveMediaUrl(clickPopup.imageUrl)}
+              alt={member.name}
+              fill
+              sizes="96px"
+              unoptimized
+              className="object-cover grayscale-0"
+            />
+          </div>
+          <div className="min-w-0">
+            <h2 className="m-0 font-serif text-xl leading-tight font-normal italic text-[#111111] sm:text-2xl">
+              &ldquo;{clickPopup.quote}&rdquo;
+            </h2>
+          </div>
+        </div>
+      )}
+      {clickPopup ? (
+        <button
+          type="button"
+          onClick={handleCardClick}
+          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-left md:gap-4"
+        >
+          {cardContent}
+        </button>
+      ) : (
+        cardContent
+      )}
     </div>
   );
 }

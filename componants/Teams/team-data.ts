@@ -423,6 +423,12 @@ const departmentSubMembers: SubMember[] = [
     initials: initialsOf("Janavi Arora"),
     imageUrl: "/images/team/janavi-arora.jpeg",
     order: 24,
+    clickPopup: {
+      quote: "Even Google Search Cant find This person",
+      imageUrl: "/images/team/janavi-arora-easter.png",
+      minClicks: 6,
+      maxClicks: 9,
+    },
   },
   {
     id: "sub-25",

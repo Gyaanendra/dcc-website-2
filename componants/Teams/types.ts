@@ -22,6 +22,13 @@ export interface BaseMember {
   order: number;
   /** Optional hover quote shown in a floating bubble above the card. */
   quote?: string;
+  /** Optional click-activated popup card shown above the member card. */
+  clickPopup?: {
+    quote: string;
+    imageUrl: string;
+    minClicks: number;
+    maxClicks: number;
+  };
 }
 
 export interface CoreMember extends BaseMember {
