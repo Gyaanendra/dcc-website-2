@@ -84,8 +84,8 @@
 
 .copy h1 {
   margin: 0 0 clamp(36px, 5vh, 90px);
-  font: 800 clamp(46px, 5.2vw, 108px) / 0.95 var(--font-body);
-  letter-spacing: -0.04em;
+  font: 800 clamp(36px, 5vw, 96px) / 1.05 var(--font-body);
+  letter-spacing: -0.02em;
   word-break: keep-all;
 }
 
@@ -398,7 +398,7 @@
     transform: none;
   }
   .copy h1 {
-    font-size: clamp(95px, 19vw, 150px);
+    font-size: clamp(32px, 10.5vw, 72px);
     margin-bottom: 34px;
   }
   .lead {
@@ -435,7 +435,7 @@
     gap: 75px;
   }
   .copy h1 {
-    font-size: clamp(89px, 22vw, 110px);
+    font-size: clamp(28px, 11vw, 52px);
   }
   .digits {
     font-size: clamp(125px, 40vw, 190px);

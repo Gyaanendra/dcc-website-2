@@ -64,12 +64,6 @@ export default function NotFound() {
             }}
           />
         </Link>
-        <div className={styles.status}>
-          <span className={styles.statusDot} aria-hidden="true" />
-          <span>STATUS 404</span>
-          <span aria-hidden="true">•</span>
-          <span>ROUTE SWEPT AWAY</span>
-        </div>
       </div>
 
       <div className={styles.content}>
