@@ -24,6 +24,7 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
   const [popupOpen, setPopupOpen] = useState(false);
   const [flipClicks, setFlipClicks] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
   useEffect(() => {
     if (!clickPopup) return;
@@ -39,7 +40,20 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
     return () => window.clearTimeout(timer);
   }, [flipped, flipImage]);
 
+  useEffect(() => {
+    if (!quoteOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setQuoteOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [quoteOpen]);
+
   const handleCardClick = () => {
+    if (member.quote) {
+      setQuoteOpen((open) => !open);
+    }
+
     if (clickPopup && targetClicks !== null) {
       if (popupOpen) {
         setPopupOpen(false);
@@ -72,7 +86,7 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
   const activeImage =
     flipped && flipImage ? flipImage.imageUrl : member.imageUrl;
   const activeFit = flipped && flipImage?.fit ? flipImage.fit : "cover";
-  const isInteractive = Boolean(clickPopup || flipImage);
+  const isInteractive = Boolean(clickPopup || flipImage || member.quote);
 
   const cardContent = (
     <>
@@ -113,9 +127,20 @@ export default function SubMemberItem({ member }: { member: SubMember }) {
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-40 bg-black/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 ease-out group-hover:opacity-100"
+            onClick={() => setQuoteOpen(false)}
+            className={`fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+              quoteOpen
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0 group-hover:opacity-100"
+            }`}
           />
-          <div className="pointer-events-none fixed top-1/2 left-1/2 z-50 flex w-[min(92vw,580px)] -translate-x-1/2 -translate-y-1/2 scale-95 items-center gap-5 rounded-2xl border border-black/15 bg-white p-6 opacity-0 shadow-[0_28px_72px_rgba(0,0,0,0.26)] transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 sm:gap-6 sm:p-7">
+          <div
+            className={`fixed top-1/2 left-1/2 z-50 flex w-[min(92vw,580px)] -translate-x-1/2 -translate-y-1/2 items-center gap-5 rounded-2xl border border-black/15 bg-white p-6 shadow-[0_28px_72px_rgba(0,0,0,0.26)] transition-all duration-300 ease-out sm:gap-6 sm:p-7 ${
+              quoteOpen
+                ? "pointer-events-auto scale-100 opacity-100"
+                : "pointer-events-none scale-95 opacity-0 group-hover:scale-100 group-hover:opacity-100"
+            }`}
+          >
             {photoSrc && (
               <div className="relative h-28 w-28 flex-none overflow-hidden rounded-xl border border-black/10 sm:h-32 sm:w-32">
                 <Image
