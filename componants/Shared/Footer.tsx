@@ -51,7 +51,15 @@ export function Footer() {
         >
           Shubham Kulshreshtha
         </a>{" "}
-        &amp; <span className={styles.creditName}>Aditya Aggrawal</span>
+        &amp;{" "}
+        <a
+          href="https://www.linkedin.com/in/aditya-agrawal-367337288/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.creditName}
+        >
+          Aditya Agrawal
+        </a>
       </h4>
 
       <div className={styles.techStrip}>
